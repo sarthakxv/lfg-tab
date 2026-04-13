@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lfg</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+
+  <!-- STATE: GATE -->
+  <section id="gate" class="state hidden">
+    <h1>what's the one thing today?</h1>
+    <input id="gate-primary" type="text" placeholder="primary task" autocomplete="off" />
+    <input id="gate-backup" type="text" placeholder="if primary is blocked..." autocomplete="off" />
+    <button id="gate-submit" disabled>commit</button>
+  </section>
+
+  <!-- STATE: READY -->
+  <section id="ready" class="state hidden">
+    <div class="ready-content">
+      <div id="ready-primary" class="primary-display"></div>
+      <div id="ready-backup" class="backup-display"></div>
+      <button id="ready-start">start session</button>
+    </div>
+    <details id="weekly-bets-toggle">
+      <summary>this week's bets</summary>
+      <div id="weekly-bets-display"></div>
+    </details>
+    <div class="meta-links">
+      <button id="view-history" class="link-btn">session history</button>
+      <button id="edit-card" class="link-btn">edit today's card</button>
+    </div>
+    <div id="history-panel" class="hidden"></div>
+  </section>
+
+  <!-- STATE: ACTIVE -->
+  <section id="active" class="state hidden">
+    <div id="active-primary" class="primary-display"></div>
+    <div id="timer">00:00:00</div>
+    <div id="active-backup" class="backup-display"></div>
+    <button id="active-end">end session</button>
+  </section>
+
+  <!-- OVERLAY: WEEKLY SETUP -->
+  <div id="weekly-modal" class="hidden">
+    <div class="modal-inner">
+      <h2>this week's bets</h2>
+      <div id="bets-form"></div>
+      <div class="modal-actions">
+        <button id="weekly-save">save</button>
+        <button id="weekly-dismiss">cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>
