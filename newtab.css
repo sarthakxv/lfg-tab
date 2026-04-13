@@ -1,0 +1,403 @@
+/* ============================================================
+   LFG — newtab.css
+   Dark, minimal new-tab extension stylesheet
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Reset + CSS Custom Properties
+   ------------------------------------------------------------ */
+:root {
+  --bg:           #0e0e0e;
+  --text:         #e8e8e8;
+  --accent:       #c8b89a;
+  --muted:        #777;
+  --input-border: #333;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------
+   2. Base
+   ------------------------------------------------------------ */
+html,
+body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------
+   3. Utility
+   ------------------------------------------------------------ */
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   4. State sections
+   ------------------------------------------------------------ */
+.state {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* ------------------------------------------------------------
+   5. GATE state
+   ------------------------------------------------------------ */
+#gate h1 {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+#gate input {
+  display: block;
+  width: min(480px, 100%);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--input-border);
+  outline: none;
+  color: var(--text);
+  font-size: 1rem;
+  padding: 0.6rem 0;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.15s ease;
+}
+
+#gate input::placeholder {
+  color: var(--muted);
+}
+
+#gate input:focus {
+  border-bottom-color: var(--accent);
+}
+
+#gate-submit {
+  display: inline-block;
+  margin-top: 1.5rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.5rem 1.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#gate-submit:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+#gate-submit:not(:disabled):hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ------------------------------------------------------------
+   6. READY state
+   ------------------------------------------------------------ */
+.ready-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.primary-display {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.backup-display {
+  font-size: clamp(0.875rem, 1.8vw, 1.1rem);
+  color: var(--muted);
+}
+
+#ready-start {
+  margin-top: 1.5rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.5rem 1.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#ready-start:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Weekly bets toggle (details/summary) */
+#weekly-bets-toggle {
+  margin-top: 2.5rem;
+  width: min(480px, 100%);
+  text-align: left;
+}
+
+#weekly-bets-toggle summary {
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0;
+}
+
+#weekly-bets-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+#weekly-bets-toggle summary::before {
+  content: '+ ';
+  color: var(--muted);
+}
+
+#weekly-bets-toggle[open] > summary::before {
+  content: '- ';
+}
+
+#weekly-bets-display {
+  padding-top: 0.75rem;
+}
+
+/* Bet rows (rendered by JS) */
+.bet-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+}
+
+.bet-area {
+  color: var(--accent);
+  font-size: 0.8rem;
+  flex: 0 0 auto;
+  text-transform: lowercase;
+}
+
+.bet-text {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Meta links (absolute bottom) */
+.meta-links {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.link-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.link-btn:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* History panel (absolute bottom-left, scrollable) */
+#history-panel {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 2rem;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+  width: min(340px, calc(100% - 4rem));
+}
+
+.history-entry {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid var(--input-border);
+}
+
+.history-entry:last-child {
+  border-bottom: none;
+}
+
+/* ------------------------------------------------------------
+   7. ACTIVE state
+   ------------------------------------------------------------ */
+#active {
+  text-align: center;
+  gap: 1.25rem;
+}
+
+#timer {
+  font-family: 'SF Mono', SFMono-Regular, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+#active-end {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.5rem 1.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#active-end:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* ------------------------------------------------------------
+   8. Weekly Modal overlay
+   ------------------------------------------------------------ */
+#weekly-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-inner {
+  background-color: var(--bg);
+  width: min(500px, calc(100% - 2rem));
+  padding: 2rem;
+  border: 1px solid var(--input-border);
+}
+
+.modal-inner h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: lowercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+}
+
+/* Bet input rows (rendered by JS) */
+.bet-input-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.bet-input-row input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--input-border);
+  outline: none;
+  color: var(--text);
+  font-size: 0.875rem;
+  padding: 0.4rem 0;
+  transition: border-color 0.15s ease;
+}
+
+.bet-input-row input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.bet-input-row input::placeholder {
+  color: var(--muted);
+}
+
+/* First input = area (narrower), second = text (wider) */
+.bet-input-row input:first-child {
+  flex: 0.4;
+}
+
+.bet-input-row input:last-child {
+  flex: 1;
+}
+
+/* Modal actions */
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.modal-actions button {
+  background: transparent;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#weekly-save {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+#weekly-save:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+#weekly-dismiss {
+  border: 1px solid var(--muted);
+  color: var(--muted);
+}
+
+#weekly-dismiss:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
