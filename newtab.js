@@ -129,7 +129,7 @@ function renderHistory(sessions, panel) {
 
   todaySessions.forEach(s => {
     const row = document.createElement('div')
-    row.className = 'history-row'
+    row.className = 'history-entry'
 
     const startEl = document.createElement('span')
     startEl.className = 'history-start'
